@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1 class="title fade-in">Привет, любимая/любимый!</h1>
+            <p class="subtitle fade-in delay-1">Этот сайт создан специально для тебя</p>
+        </header>
+
+        <main class="content">
+            <section class="card">
+                <h2>Почему я тебя люблю</h2>
+                <div class="reasons">
+                    <p>За твою улыбку</p>
+                    <p>За твое тепло</p>
+                    <p>За то, что ты есть</p>
+                </div>
+            </section>
+
+            <section class="interactive">
+                <button id="surpriseBtn" class="btn">Нажми для сюрприза</button>
+                <div id="surpriseText" class="surprise-text"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Сделано с любовью ❤️</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+CSS (style.css):
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 1.5rem 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.reasons p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #ff5252;
+    transform: scale(1.05);
+}
+
+.surprise-text {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 1.5rem;
+}
+
+.fade-in {
+    animation: fadeIn 2s ease-in forwards;
+    opacity: 0;
+}
+
+.delay-1 {
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+JS (script.js):
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('surpriseBtn');
+    const textDisplay = document.getElementById('surpriseText');
+    
+    const compliments = [
+        "Ты делаешь мой день лучше просто тем, что существуешь.",
+        "С тобой даже дождливые дни становятся ярче.",
+        "Твоя улыбка — мой любимый вид.",
+        "Спасибо, что ты есть в моей жизни."
+    ];
+
+    btn.addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        textDisplay.textContent = compliments[randomIndex];
+        
+        // Анимация появления текста
+        textDisplay.style.opacity = 0;
+        setTimeout(() => {
+            textDisplay.style.transition = 'opacity 0.5s';
+            textDisplay.style.opacity = 1;
+        }, 100);
+    });
+});
